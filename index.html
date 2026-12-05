@@ -3,526 +3,832 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FILOMARE | Atelier Online</title>
-    
-    <!-- GOOGLE FONTS -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>FILOMARE Store online - Atelier (IT)</title>
 
     <style>
-        /* --- DESIGN SYSTEM & CSS VARIABLES --- */
+        /* --- APPLE STORE DESIGN SYSTEM --- */
         :root {
-            --bg-primary: #faf9f6;
-            --bg-surface: #ffffff;
-            --text-main: #121212;
-            --text-muted: #6e6e73;
-            --accent-gold: #c5a880;
-            --border-light: #f0ede6;
-            --border-subtle: #e5e5ea;
-            --radius-card: 16px;
-            --radius-pill: 100px;
-            --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.03);
-            --shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.08);
-            --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
-            --font-serif: 'Playfair Display', Georgia, serif;
-            --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            --bg-page: #f5f5f7;
+            --bg-card: #ffffff;
+            --bg-nav: rgba(251, 251, 253, 0.8);
+            --text-primary: #1d1d1f;
+            --text-secondary: #6e6e73;
+            --text-eyebrow: #bf4800;
+            --accent-blue: #0071e3;
+            --accent-blue-hover: #0077ed;
+            --border-subtle: #d2d2d7;
+            --shadow-card: 2px 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-card-hover: 2px 4px 16px rgba(0, 0, 0, 0.16);
+            --radius-card: 18px;
+            --radius-pill: 980px;
+            --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            --ease-apple: cubic-bezier(0.28, 0.11, 0.32, 1);
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         body {
-            font-family: var(--font-sans);
-            background-color: var(--bg-primary);
-            color: var(--text-main);
-            line-height: 1.5;
+            font-family: var(--font-apple);
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.47059;
+            letter-spacing: -0.022em;
             overflow-x: hidden;
         }
 
-        /* --- ANNOUNCEMENT BAR --- */
-        .announcement-bar {
-            background-color: var(--text-main);
-            color: #ffffff;
-            font-size: 0.75rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            font-weight: 500;
-            text-align: center;
-            padding: 10px 15px;
-        }
-
-        /* --- STICKY GLASS HEADER --- */
-        header {
+        /* --- GLOBAL NAV (44px) --- */
+        .globalnav {
             position: sticky;
             top: 0;
             z-index: 1000;
-            background: rgba(250, 249, 246, 0.82);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border-light);
-            padding: 16px 24px;
-            transition: all 0.3s ease;
+            height: 44px;
+            background: var(--bg-nav);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
         }
 
-        .nav-container {
-            max-width: 1200px;
+        .globalnav-content {
+            max-width: 1024px;
+            height: 100%;
             margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-family: var(--font-serif);
-            font-size: 1.5rem;
-            font-weight: 600;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            cursor: pointer;
-            text-decoration: none;
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        /* --- DROPDOWN MENU --- */
-        .dropdown { position: relative; }
-        .btn-menu {
-            background: var(--bg-surface);
-            color: var(--text-main);
-            border: 1px solid var(--border-subtle);
-            padding: 10px 20px;
-            border-radius: var(--radius-pill);
-            cursor: pointer;
-            font-family: var(--font-sans);
-            font-size: 0.85rem;
-            font-weight: 600;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.2s var(--transition-smooth);
-            box-shadow: var(--shadow-subtle);
-        }
-        .btn-menu:hover {
-            border-color: var(--text-main);
-            transform: translateY(-1px);
-        }
-
-        .dropdown-content {
-            display: none;
-            position: absolute;
-            right: 0;
-            top: 50px;
-            background: var(--bg-surface);
-            min-width: 240px;
-            box-shadow: var(--shadow-hover);
-            border-radius: 16px;
-            overflow: hidden;
-            z-index: 1001;
-            border: 1px solid var(--border-light);
-            animation: fadeIn 0.2s var(--transition-smooth);
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .dropdown-content.show { display: block; }
-        
-        .dropdown-header {
-            padding: 14px 20px 6px 20px;
-            font-size: 0.68rem;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            font-weight: 700;
-            letter-spacing: 0.12em;
-        }
-        .dropdown-content a {
-            color: var(--text-main);
-            padding: 12px 20px;
-            text-decoration: none;
+            padding: 0 22px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: background 0.15s ease;
-        }
-        .dropdown-content a:hover {
-            background-color: var(--bg-primary);
+            font-size: 12px;
         }
 
-        /* --- CONTAINER PRINCIPALE --- */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 40px 24px 80px 24px;
-        }
-
-        .section-header {
-            margin-bottom: 32px;
-        }
-        .section-title {
-            font-family: var(--font-serif);
-            font-size: 2.2rem;
-            font-weight: 500;
-            letter-spacing: -0.02em;
-        }
-        .section-subtitle {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-top: 6px;
-        }
-
-        /* --- BADGES E STATUS --- */
-        .badge {
-            display: inline-flex;
+        .globalnav-brand {
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.06em;
+            color: var(--text-primary);
+            text-decoration: none;
+            cursor: pointer;
+            display: flex;
             align-items: center;
             gap: 6px;
-            padding: 6px 14px;
-            border-radius: var(--radius-pill);
-            font-size: 0.72rem;
-            font-weight: 600;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-        }
-        .badge-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-        }
-        .badge-success { background: #f0fdf4; color: #166534; }
-        .badge-success .badge-dot { background: #22c55e; }
-        .badge-warning { background: #fffbeb; color: #b45309; }
-        .badge-warning .badge-dot { background: #f59e0b; }
-        .badge-danger { background: #fef2f2; color: #991b1b; }
-        .badge-danger .badge-dot { background: #ef4444; }
-
-        /* --- GRIGLIA PRODOTTI & CATEGORIE --- */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 32px;
         }
 
-        .card {
-            background: var(--bg-surface);
-            border-radius: var(--radius-card);
-            padding: 12px;
-            border: 1px solid var(--border-light);
+        .globalnav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .globalnav-links a {
+            color: rgba(0, 0, 0, 0.8);
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.2s ease;
             cursor: pointer;
-            transition: all 0.4s var(--transition-smooth);
+        }
+
+        .globalnav-links a:hover {
+            color: #000000;
+        }
+
+        .globalnav-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .nav-icon-btn {
+            background: none;
+            border: none;
+            color: rgba(0, 0, 0, 0.8);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 4px;
+        }
+
+        .nav-icon-btn:hover {
+            color: #000000;
+        }
+
+        /* --- PROMO RIBBON --- */
+        .promo-ribbon {
+            background-color: #ffffff;
+            text-align: center;
+            padding: 12px 20px;
+            font-size: 13px;
+            color: var(--text-primary);
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .promo-ribbon a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            margin-left: 4px;
+        }
+
+        .promo-ribbon a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- STORE GRADIENT BAR --- */
+        .store-gradient-strip {
+            height: 4px;
+            background: linear-gradient(90deg, #007aff, #5856d6, #ff2d55, #ff9500, #ffcc00);
+            opacity: 0.85;
+        }
+
+        /* --- MAIN CONTAINER & HERO HEADER --- */
+        .as-container {
+            max-width: 1260px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .store-hero {
+            padding: 64px 0 44px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .store-hero-title {
+            font-size: 48px;
+            line-height: 1.08349;
+            font-weight: 600;
+            letter-spacing: -0.003em;
+            max-width: 720px;
+        }
+
+        .store-hero-title span {
+            color: var(--text-secondary);
+        }
+
+        .store-hero-support {
             display: flex;
             flex-direction: column;
-            box-shadow: var(--shadow-subtle);
+            gap: 14px;
+        }
+
+        .support-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .support-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1d1d1f, #434347);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .support-text {
+            font-size: 14px;
+            line-height: 1.35;
+        }
+
+        .support-text strong {
+            display: block;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .support-text a {
+            color: var(--accent-blue);
             text-decoration: none;
-            color: inherit;
         }
-        .card:hover {
-            transform: translateY(-6px);
-            box-shadow: var(--shadow-hover);
-            border-color: transparent;
+
+        .support-text a:hover {
+            text-decoration: underline;
         }
-        
-        .card-img-wrapper {
-            position: relative;
-            width: 100%;
-            padding-top: 125%; /* 4:5 Aspect Ratio */
-            border-radius: 12px;
+
+        /* --- CHAPTER NAV (CATEGORY ICON SCROLLER) --- */
+        .chapternav {
+            padding: 10px 0 48px;
+            display: flex;
+            gap: 24px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .chapternav::-webkit-scrollbar { display: none; }
+
+        .chapternav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-width: 120px;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: transform 0.3s var(--ease-apple);
+        }
+
+        .chapternav-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .chapternav-thumb {
+            width: 120px;
+            height: 78px;
+            border-radius: 14px;
             overflow: hidden;
-            background-color: #f5f5f7;
+            margin-bottom: 12px;
+            background: #e8e8ed;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
         }
-        .card-img-wrapper img {
-            position: absolute;
-            top: 0;
-            left: 0;
+
+        .chapternav-thumb img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.6s var(--transition-smooth);
-        }
-        .card:hover .card-img-wrapper img {
-            transform: scale(1.05);
         }
 
-        .card-body {
-            padding: 18px 8px 8px 8px;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-            justify-content: space-between;
-        }
-        .card-title {
-            font-family: var(--font-serif);
-            font-size: 1.15rem;
-            font-weight: 500;
-            margin-bottom: 6px;
-        }
-        .card-price {
-            font-size: 1rem;
+        .chapternav-label {
+            font-size: 14px;
             font-weight: 600;
-            color: var(--text-main);
-            margin-bottom: 10px;
+            color: var(--text-primary);
         }
 
-        /* --- BUTTONS & CONTROLS --- */
-        .btn-back {
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            padding: 0;
-            cursor: pointer;
-            font-family: var(--font-sans);
+        .chapternav-item:hover .chapternav-label {
+            text-decoration: underline;
+        }
+
+        /* --- SHELF HEADERS --- */
+        .shelf-section {
+            margin-bottom: 56px;
+        }
+
+        .shelf-header {
+            margin-bottom: 24px;
+            font-size: 28px;
+            line-height: 1.14286;
             font-weight: 600;
-            font-size: 0.85rem;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            margin-bottom: 28px;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: color 0.2s ease;
-        }
-        .btn-back:hover { color: var(--text-main); }
-
-        /* --- DETTAGLIO PRODOTTO (MODERN VUE) --- */
-        .detail-view {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 40px;
-            background: var(--bg-surface);
-            padding: 24px;
-            border-radius: 24px;
-            border: 1px solid var(--border-light);
-            box-shadow: var(--shadow-subtle);
+            letter-spacing: 0.007em;
         }
 
-        .gallery-container {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
+        .shelf-header span {
+            color: var(--text-secondary);
         }
-        .main-img-wrapper {
-            width: 100%;
-            padding-top: 120%;
+
+        /* --- HORIZONTAL CARDS SCROLLER (APPLE STORE 400x500 CARDS) --- */
+        .scroller-wrapper {
             position: relative;
-            border-radius: 16px;
-            overflow: hidden;
-            background: #f5f5f7;
-        }
-        .main-img-wrapper img {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            object-fit: cover;
-            transition: opacity 0.3s ease;
         }
 
-        .thumbnails {
+        .cards-scroller {
             display: flex;
-            gap: 12px;
+            gap: 20px;
             overflow-x: auto;
-            padding-bottom: 4px;
+            padding: 8px 4px 24px 4px;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
             scrollbar-width: none;
         }
-        .thumbnails::-webkit-scrollbar { display: none; }
-        
-        .thumb {
-            width: 80px;
-            height: 80px;
-            object-fit: cover;
-            border-radius: 10px;
+        .cards-scroller::-webkit-scrollbar { display: none; }
+
+        .apple-card {
+            position: relative;
+            flex: 0 0 360px;
+            height: 460px;
+            border-radius: var(--radius-card);
+            background-color: var(--bg-card);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
             cursor: pointer;
-            opacity: 0.5;
-            border: 2px solid transparent;
-            transition: all 0.2s ease;
-            flex-shrink: 0;
-        }
-        .thumb:hover, .thumb.active {
-            opacity: 1;
-            border-color: var(--text-main);
-        }
-
-        .detail-content {
+            scroll-snap-align: start;
+            transition: transform 0.35s var(--ease-apple), box-shadow 0.35s var(--ease-apple);
             display: flex;
             flex-direction: column;
-            justify-content: center;
-        }
-        .detail-title {
-            font-family: var(--font-serif);
-            font-size: 2.2rem;
-            font-weight: 500;
-            margin-bottom: 8px;
-        }
-        .detail-price {
-            font-size: 1.8rem;
-            font-weight: 600;
-            margin: 12px 0;
-            color: var(--text-main);
-        }
-        .detail-desc {
-            line-height: 1.7;
-            color: var(--text-muted);
-            margin: 20px 0 30px 0;
-            font-size: 0.95rem;
-            border-top: 1px solid var(--border-light);
-            padding-top: 20px;
         }
 
-        /* ACTIONS & INSTAGRAM DIRECT */
-        .actions-group {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
+        .apple-card:hover {
+            transform: scale(1.014);
+            box-shadow: var(--shadow-card-hover);
         }
-        .btn-buy {
-            background: var(--text-main);
-            color: #ffffff !important;
+
+        .apple-card-bg {
+            position: absolute;
+            inset: 0;
             width: 100%;
-            padding: 18px 24px;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+            background: #e8e8ed;
+        }
+
+        .apple-card-overlay {
+            position: relative;
+            z-index: 2;
+            padding: 28px 28px 20px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.82) 55%, rgba(255,255,255,0) 100%);
+        }
+
+        .card-eyebrow {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-eyebrow);
+            margin-bottom: 4px;
+        }
+
+        .card-eyebrow.in-stock {
+            color: #1d1d1f;
+        }
+
+        .card-eyebrow.out-stock {
+            color: #86868b;
+        }
+
+        .card-headline {
+            font-size: 26px;
+            line-height: 1.15;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .card-subdesc {
+            font-size: 15px;
+            line-height: 1.35;
+            color: var(--text-primary);
+        }
+
+        /* PADDLE CONTROLS */
+        .paddle-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(210, 210, 215, 0.72);
+            backdrop-filter: blur(10px);
+            color: #1d1d1f;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.25s ease, background 0.2s ease;
+        }
+
+        .scroller-wrapper:hover .paddle-btn {
+            opacity: 1;
+        }
+
+        .paddle-btn:hover {
+            background: rgba(210, 210, 215, 0.95);
+        }
+
+        .paddle-prev { left: -16px; }
+        .paddle-next { right: -16px; }
+
+        /* --- GRID VIEW FOR COLLECTION PAGE --- */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .product-tile {
+            background: var(--bg-card);
+            border-radius: var(--radius-card);
+            padding: 24px;
+            box-shadow: var(--shadow-card);
+            cursor: pointer;
+            transition: transform 0.35s var(--ease-apple), box-shadow 0.35s var(--ease-apple);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-tile:hover {
+            transform: scale(1.015);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .product-tile-img {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            background: #e8e8ed;
+        }
+
+        .product-tile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-tile-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid #f0f0f2;
+        }
+
+        .btn-apple-sm {
+            background: var(--accent-blue);
+            color: #fff;
             border: none;
             border-radius: var(--radius-pill);
-            font-size: 0.95rem;
-            font-weight: 600;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
+            padding: 7px 16px;
+            font-size: 13px;
+            font-weight: 500;
             cursor: pointer;
-            transition: all 0.3s var(--transition-smooth);
+            transition: background 0.2s ease;
+        }
+
+        .btn-apple-sm:hover {
+            background: var(--accent-blue-hover);
+        }
+
+        /* --- APPLE PRODUCT BUYFLOW DETAIL VIEW --- */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--accent-blue);
+            font-size: 15px;
+            text-decoration: none;
+            cursor: pointer;
+            margin: 32px 0 20px;
+            background: none;
+            border: none;
+            font-family: inherit;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .buyflow-container {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 44px;
+            box-shadow: var(--shadow-card);
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 56px;
+            align-items: start;
+        }
+
+        .gallery-stage {
+            position: sticky;
+            top: 76px;
+        }
+
+        .stage-main {
+            width: 100%;
+            aspect-ratio: 4 / 4.4;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #e8e8ed;
+            margin-bottom: 16px;
+        }
+
+        .stage-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.25s ease;
+        }
+
+        .stage-thumbs {
             display: flex;
             justify-content: center;
+            gap: 12px;
+        }
+
+        .stage-thumb {
+            width: 64px;
+            height: 64px;
+            border-radius: 12px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid transparent;
+            opacity: 0.65;
+            transition: all 0.2s ease;
+            background: #e8e8ed;
+        }
+
+        .stage-thumb.active, .stage-thumb:hover {
+            opacity: 1;
+            border-color: var(--accent-blue);
+        }
+
+        .buyflow-info h1 {
+            font-size: 36px;
+            line-height: 1.1;
+            font-weight: 600;
+            margin: 6px 0 12px;
+        }
+
+        .buyflow-price {
+            font-size: 22px;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+        }
+
+        .buyflow-divider {
+            height: 1px;
+            background: #d2d2d7;
+            margin: 24px 0;
+        }
+
+        .buyflow-desc {
+            font-size: 15px;
+            line-height: 1.55;
+            color: var(--text-secondary);
+            margin-bottom: 28px;
+        }
+
+        .delivery-box {
+            background: #f5f5f7;
+            border-radius: 14px;
+            padding: 16px 18px;
+            font-size: 13px;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .delivery-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-apple-primary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            background: var(--accent-blue);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 16px 24px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .btn-apple-primary:hover {
+            background: var(--accent-blue-hover);
+        }
+
+        .btn-apple-primary.disabled {
+            background: #d2d2d7;
+            color: #86868b;
+            pointer-events: none;
+        }
+
+        .btn-apple-secondary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            background: #f5f5f7;
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 13px 20px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s ease;
+        }
+
+        .btn-apple-secondary:hover {
+            background: #e8e8ed;
+        }
+
+        /* --- STICKY CHAT PILL --- */
+        .sticky-specialist {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 900;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0,0,0,0.08);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            border-radius: 980px;
+            padding: 8px 18px 8px 10px;
+            display: flex;
             align-items: center;
             gap: 10px;
             text-decoration: none;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-        }
-        .btn-buy:hover {
-            background: #2a2a2e;
-            transform: translateY(-2px);
-            box-shadow: 0 14px 30px rgba(0,0,0,0.15);
-        }
-        .btn-buy.disabled {
-            background: #e5e5ea;
-            color: #a1a1a6 !important;
-            cursor: not-allowed;
-            pointer-events: none;
-            box-shadow: none;
+            color: var(--text-primary);
+            font-size: 13px;
+            transition: transform 0.2s ease;
         }
 
-        .btn-secondary {
-            background: transparent;
-            color: var(--text-main);
-            border: 1px solid var(--border-subtle);
-            padding: 14px 20px;
-            border-radius: var(--radius-pill);
-            font-size: 0.85rem;
-            font-weight: 600;
-            text-align: center;
-            cursor: pointer;
-            text-decoration: none;
+        .sticky-specialist:hover {
+            transform: translateY(-2px);
+        }
+
+        .sticky-specialist span {
+            color: var(--accent-blue);
+            font-weight: 500;
+            display: block;
+        }
+
+        /* --- SEARCH OVERLAY --- */
+        .search-bar-overlay {
+            display: none;
+            background: #ffffff;
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 16px 22px;
+        }
+        .search-bar-overlay.open {
+            display: block;
+        }
+        .search-inner {
+            max-width: 680px;
+            margin: 0 auto;
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: all 0.2s ease;
+            gap: 12px;
         }
-        .btn-secondary:hover {
-            border-color: var(--text-main);
-            background: var(--bg-primary);
-        }
-
-        /* SVG ICONS */
-        .icon {
-            width: 18px;
-            height: 18px;
-            fill: currentColor;
+        .search-inner input {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 17px;
+            font-family: inherit;
+            color: var(--text-primary);
         }
 
-        /* FOOTER */
-        footer {
-            border-top: 1px solid var(--border-light);
-            padding: 40px 24px;
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            margin-top: auto;
+        /* --- FOOTER --- */
+        .apple-footer {
+            background: #f5f5f7;
+            border-top: 1px solid #d2d2d7;
+            margin-top: 80px;
+            padding: 32px 40px 48px;
+            color: var(--text-secondary);
+            font-size: 12px;
         }
 
-        /* --- RESPONSIVE DESKTOP --- */
-        @media (min-width: 900px) {
-            .detail-view {
-                grid-template-columns: 1.1fr 0.9fr;
-                padding: 40px;
-                gap: 50px;
+        .footer-inner {
+            max-width: 1024px;
+            margin: 0 auto;
+        }
+
+        .footer-note {
+            padding-bottom: 18px;
+            border-bottom: 1px solid #d2d2d7;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        @media (max-width: 900px) {
+            .as-container { padding: 0 20px; }
+            .store-hero { padding: 40px 0 28px; }
+            .store-hero-title { font-size: 34px; }
+            .globalnav-links { display: none; }
+            .apple-card { flex: 0 0 300px; height: 400px; }
+            .buyflow-container {
+                grid-template-columns: 1fr;
+                padding: 24px;
+                gap: 28px;
             }
-            .main-img-wrapper {
-                padding-top: 110%;
-            }
-            .grid {
-                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            }
+            .gallery-stage { position: static; }
+            .paddle-btn { display: none; }
         }
     </style>
 </head>
 <body>
 
-    <!-- BARRA ANNUNCI -->
-    <div class="announcement-bar">
-        ✨ Collezione Esclusiva • Ordina via Direct Instagram
-    </div>
-
-    <!-- HEADER / NAVIGATION -->
-    <header>
-        <div class="nav-container">
-            <div class="logo" onclick="navigaA('')">
+    <!-- GLOBAL NAVIGATION -->
+    <nav class="globalnav" aria-label="Globale">
+        <div class="globalnav-content">
+            <a class="globalnav-brand" onclick="navigaA('')">
                 FILOMARE
-            </div>
-            
-            <div class="dropdown">
-                <button class="btn-menu" onclick="toggleMenu(event)">
-                    Esplora
-                    <svg class="icon" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </a>
+
+            <ul class="globalnav-links" id="globalNavLinks">
+                <li><a onclick="navigaA('')">Store</a></li>
+            </ul>
+
+            <div class="globalnav-actions">
+                <button class="nav-icon-btn" onclick="toggleSearch()" aria-label="Cerca">
+                    <svg width="15" height="15" viewBox="0 0 15 15" fill="currentColor">
+                        <path d="M14.298,13.202l-3.87-3.87c0.701-0.929,1.122-2.081,1.122-3.332c0-3.06-2.489-5.55-5.55-5.55c-3.06,0-5.55,2.49-5.55,5.55c0,3.061,2.49,5.55,5.55,5.55c1.251,0,2.403-0.421,3.332-1.122l3.87,3.87c0.151,0.151,0.35,0.228,0.548,0.228s0.396-0.076,0.548-0.228C14.601,13.995,14.601,13.505,14.298,13.202z M1.55,6c0-2.454,1.997-4.45,4.45-4.45c2.454,0,4.45,1.997,4.45,4.45S8.454,10.45,6,10.45C3.546,10.45,1.55,8.454,1.55,6z"/>
+                    </svg>
                 </button>
-                <div id="dropdownMenu" class="dropdown-content">
-                    <a href="#" onclick="navigaA(''); closeMenu(); return false;">
-                        <span>🏠 Home Atelier</span>
-                    </a>
-                    <div class="dropdown-header">Collezioni</div>
-                    <div id="menuCategoriesList"></div>
-                    <div class="dropdown-header">Social</div>
-                    <a href="https://instagram.com/_filomare_" target="_blank" onclick="closeMenu()">
-                        <span>📱 Profilo Instagram</span>
-                        <svg class="icon" viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
-                    </a>
-                </div>
+                <a href="https://instagram.com/_filomare_" target="_blank" class="nav-icon-btn" aria-label="Instagram Store">
+                    <svg width="15" height="15" viewBox="0 0 14 14" fill="currentColor">
+                        <path d="M11.3535,3.0283h-1.0205C10.106,1.356,8.732,0.0635,7,0.0635S3.894,1.356,3.667,3.0283H2.647C1.477,3.0283,0.53,3.975,0.53,5.1445v7.7155c0,1.169,0.947,2.1167,2.1162,2.1167h8.707c1.169,0,2.1168-0.9477,2.1168-2.1167V5.1445C13.47,3.975,12.523,3.0283,11.3535,3.0283z M7,1.1631c1.123,0,2.048,0.808,2.2222,1.8652H4.7778C4.952,1.9711,5.877,1.1631,7,1.1631z M12.37,12.86c0,0.561-0.456,1.0171-1.0166,1.0171H2.6465c-0.561,0-1.0165-0.4561-1.0165-1.0171V5.1445c0-0.561,0.4555-1.0166,1.0166-1.0166h8.707c0.561,0,1.0164,0.4556,1.0164,1.0166V12.86z"/>
+                    </svg>
+                </a>
             </div>
         </div>
-    </header>
+    </nav>
 
-    <!-- CONTENUTI DINAMICI -->
-    <main class="container" id="app"></main>
+    <!-- SEARCH DRAWER -->
+    <div class="search-bar-overlay" id="searchOverlay">
+        <div class="search-inner">
+            <svg width="16" height="16" viewBox="0 0 15 15" fill="#6e6e73">
+                <path d="M14.298,13.202l-3.87-3.87c0.701-0.929,1.122-2.081,1.122-3.332c0-3.06-2.489-5.55-5.55-5.55c-3.06,0-5.55,2.49-5.55,5.55c0,3.061,2.49,5.55,5.55,5.55c1.251,0,2.403-0.421,3.332-1.122l3.87,3.87c0.151,0.151,0.35,0.228,0.548,0.228s0.396-0.076,0.548-0.228C14.601,13.995,14.601,13.505,14.298,13.202z M1.55,6c0-2.454,1.997-4.45,4.45-4.45c2.454,0,4.45,1.997,4.45,4.45S8.454,10.45,6,10.45C3.546,10.45,1.55,8.454,1.55,6z"/>
+            </svg>
+            <input type="text" id="searchInput" placeholder="Cerca su FILOMARE (es. Basic, Paiette, Organza...)" oninput="eseguiRicerca(this.value)">
+            <button class="nav-icon-btn" onclick="toggleSearch()" style="font-size: 13px; color: #0071e3;">Chiudi</button>
+        </div>
+    </div>
+
+    <!-- PROMO RIBBON -->
+    <div class="promo-ribbon">
+        Creazioni artigianali realizzate a mano. Ordina facilmente il tuo modello preferito tramite Direct Instagram.
+        <a href="https://ig.me/m/_filomare_" target="_blank">Scrivici ora &rsaquo;</a>
+    </div>
+    <div class="store-gradient-strip"></div>
+
+    <!-- APP CONTENT -->
+    <main class="as-container" id="app"></main>
+
+    <!-- STICKY SPECIALIST WIDGET -->
+    <a href="https://ig.me/m/_filomare_" target="_blank" class="sticky-specialist">
+        <div class="support-avatar">FM</div>
+        <div>
+            Ti serve aiuto per scegliere?
+            <span>Chiedi su Instagram Direct &nearr;</span>
+        </div>
+    </a>
 
     <!-- FOOTER -->
-    <footer>
-        <p>© 2026 FILOMARE • Tutti i diritti riservati</p>
+    <footer class="apple-footer">
+        <div class="footer-inner">
+            <div class="footer-note">
+                1. Ogni borsa FILOMARE è rifinita artigianalmente. La disponibilità indicata viene aggiornata in base ai pezzi pronti in atelier.<br>
+                2. Per personalizzazioni di colore o richieste su misura, contatta il team tramite messaggio diretto su Instagram <strong>@_filomare_</strong>.
+            </div>
+            <div class="footer-bottom">
+                <span>Copyright © 2026 FILOMARE. Tutti i diritti riservati.</span>
+                <span>Italia • Atelier Online</span>
+            </div>
+        </div>
     </footer>
 
     <script>
         const instagramUsername = "_filomare_";
 
-        // --- CATALOGO DATI ---
+        // Segnaposto elegante automatico nel caso una foto non sia ancora stata caricata su GitHub
+        const fallbackImg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='750' viewBox='0 0 600 750'><rect width='600' height='750' fill='%23e8e8ed'/><text x='50%25' y='48%25' dominant-baseline='middle' text-anchor='middle' font-family='-apple-system, sans-serif' font-size='26' font-weight='600' fill='%231d1d1f'>FILOMARE</text><text x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='-apple-system, sans-serif' font-size='15' fill='%236e6e73'>Foto in arrivo</text></svg>";
+
+        /* ==========================================================================
+           CATALOGO PRODOTTI
+           Tutte le immagini puntano alla cartella "immagini/" del tuo GitHub.
+           Per aggiungere una nuova borsa da Instagram, copia un blocco {...} e
+           carica le foto nella cartella "immagini/" su GitHub!
+           ========================================================================== */
         const catalogo = [
             {
                 id: 'basic',
                 nome: 'Basic',
                 descrizione: 'Linea versatile e raffinata per la vita quotidiana.',
-                immagine: 'https://instagram.fflr4-2.fna.fbcdn.net/v/t51.82787-15/706090346_17972159595051521_1304620969536784198_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=111&ig_cache_key=MzkwNTAzOTAyNTgwNTk0MjQ2MA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=b5oQNQQ0_6wQ7kNvwF97GBY&_nc_oc=AdoZLKocZxL0Wa6_LLZq043Y-dSWQi-QoQBJjcb1vv88wEUY3qdotppKXkX10n-cMjs&_nc_zt=23&_nc_ht=instagram.fflr4-2.fna&_nc_gid=PTKw5FpQ56eFK2JwgTSeRA&_nc_ss=7b6a8&oh=00_AQL_FrvZLMSxW224TjXb04v1fWgtBxOC0xGpfXp28fhfgg&oe=6A99D1B0',
+                immagine: 'immagini/copertina-basic.jpg',
                 borsette: [
                     { 
                         id: 't1', 
@@ -531,20 +837,19 @@
                         quantita: 5,
                         desc: 'Realizzata in pregiato filato morbido, questa borsa a tracolla combina eleganza senza tempo e praticità. Dotata di tracolla regolabile.', 
                         immagini: [
-                            'https://instagram.fflr4-1.fna.fbcdn.net/v/t51.82787-15/706568644_17972159604051521_771253183897365383_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=103&ig_cache_key=MzkwNTAzOTAzMjM2NTcxNTc2NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=Btw0UPnHEzgQ7kNvwEmDYUv&_nc_oc=AdqsW5Jpd9acgH-tZLMOGFFlEXJ8OP1nuLoPY_abzSRnTMmMKTzOBTdQwPgXyAPG6sA&_nc_zt=23&_nc_ht=instagram.fflr4-1.fna&_nc_gid=PTKw5FpQ56eFK2JwgTSeRA&_nc_ss=7b6a8&oh=00_AQKeKd_kQF8CHYu1t_GUkrjbwb_8f5tCPvQQpNIOT3JKhA&oe=6A99E6DF'
+                            'immagini/basic-nera-1.jpg'
                         ]
                     },
                     { 
                         id: 't2', 
-                        nome: 'Basic Rosa ', 
+                        nome: 'Basic Rosa', 
                         prezzo: '€ 30,00', 
                         quantita: 2,
-                        desc: 'Design essenziale ed estetica minimalista. La tonalità beige neutra la rende l\'accessorio ideale per completare outfit sia casual che formali.', 
+                        desc: 'Design essenziale ed estetica minimalista. La tonalità rosa delicata la rende l\'accessorio ideale per completare outfit sia casual che formali.', 
                         immagini: [
-                            'https://instagram.fflr4-2.fna.fbcdn.net/v/t51.82787-15/706189165_17972156622051521_3159042174059215965_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=109&ig_cache_key=MzkwNTAyNzAyNjE1Mzg3MDAyNA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=PAG0nB5Vr6IQ7kNvwEcwxY_&_nc_oc=AdpayGO5SnCEYKYnAHJwGXk_RSR2tXLpR3GjrUhkV9FTfAZHnD74G97dar5TF4_OYyI&_nc_zt=23&_nc_ht=instagram.fflr4-2.fna&_nc_gid=PTKw5FpQ56eFK2JwgTSeRA&_nc_ss=7b6a8&oh=00_AQJQBUQ4nilED6i31-z3Tq9JusbZxYKTb0RUyY0zthDMrg&oe=6A99B254',
-                            'https://instagram.fflr4-2.fna.fbcdn.net/v/t51.82787-15/708006351_17972157387051521_2417596151711837454_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=110&ig_cache_key=MzkwNTAzMTM5MzUzMTYzMDA4NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=GYwaAsojfssQ7kNvwFuszex&_nc_oc=AdpoXnEdowktOgep2dch5AFB0fQcVDEEmnJfkN2-iVDX9nCpgcliq69ZNp1qWWIXXkc&_nc_zt=23&_nc_ht=instagram.fflr4-2.fna&_nc_gid=PTKw5FpQ56eFK2JwgTSeRA&_nc_ss=7b6a8&oh=00_AQLtgHsUvJCSt7NAJQZoysXfL-A9il9nIB9rBMwZQfy6yA&oe=6A99B044',
-                            'https://instagram.fflr4-1.fna.fbcdn.net/v/t51.82787-15/706698024_17972156910051521_3813645553395959033_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=105&ig_cache_key=MzkwNTAyNzg0ODM5NjY4MzM0Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=byCzGrjKqGMQ7kNvwFMWrDp&_nc_oc=Adrlsqt3OgN7uDHtoh-fTIkg0csbc1-GyXoIY54UUUmqnMmXgZuQjvGzY8_-20HscsA&_nc_zt=23&_nc_ht=instagram.fflr4-1.fna&_nc_gid=PTKw5FpQ56eFK2JwgTSeRA&_nc_ss=7b6a8&oh=00_AQKeGfNFL0bYrD1Sy-Iv5TnYd1-i37RHGC6nWi_vwqJqTA&oe=6A99D5B5'    
-
+                            'immagini/basic-rosa-1.jpg',
+                            'immagini/basic-rosa-2.jpg',
+                            'immagini/basic-rosa-3.jpg'
                         ]
                     },
                     { 
@@ -554,8 +859,7 @@
                         quantita: 5,
                         desc: 'Realizzata in pregiato filato morbido, questa borsa a tracolla combina eleganza senza tempo e praticità. Dotata di tracolla regolabile.', 
                         immagini: [
-                            'https://instagram.fflr4-1.fna.fbcdn.net/v/t51.82787-15/706396978_17972156631051521_2802857482422854349_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=101&ig_cache_key=MzkwNTAyNzAzMjA0MjY5OTYwMg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=K2WfVSGGsp4Q7kNvwGCyz6w&_nc_oc=AdrPitAlt5THeiY0NaHj-lLMBKg-qQhJAuMMjY7U-kLGiPAlk1rEUka3osnsQqEQ8kI&_nc_zt=23&_nc_ht=instagram.fflr4-1.fna&_nc_gid=PTKw5FpQ56eFK2JwgTSeRA&_nc_ss=7b6a8&oh=00_AQLlbbQLZeVHLF_cPpEhcF290wCkhqT11LaqneVNg0FD5w&oe=6A99BCD3'
-                        
+                            'immagini/basic-gialla-1.jpg'
                         ]
                     },
                     { 
@@ -565,11 +869,9 @@
                         quantita: 5,
                         desc: 'Realizzata in pregiato filato morbido, questa borsa a tracolla combina eleganza senza tempo e praticità. Dotata di tracolla regolabile.', 
                         immagini: [
-                            'https://instagram.fflr4-2.fna.fbcdn.net/v/t51.82787-15/707838294_17972156640051521_3105018541183625931_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=110&ig_cache_key=MzkwNTAyNzA0MTQzNzc5MjAwMQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=AVjPTqSSO-wQ7kNvwH33x_h&_nc_oc=AdpJidHEnPyuHw3DoAMr4HWXQnJWZNGZTuDM-ce04bn0E7QYEAFxVBfgEeML19qVPbA&_nc_zt=23&_nc_ht=instagram.fflr4-2.fna&_nc_gid=PTKw5FpQ56eFK2JwgTSeRA&_nc_ss=7b6a8&oh=00_AQJPQbae0uj1hdCiKs6qe-8EYxn9CJjgOI4RlQw1n5VmoQ&oe=6A99BA3F',
-                            'https://instagram.fflr4-1.fna.fbcdn.net/v/t51.82787-15/706457119_17972156877051521_8616300380985950599_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=102&ig_cache_key=MzkwNTAyNzgxMDc5OTEyMTk5NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=xx8GshXqc10Q7kNvwFjgznI&_nc_oc=Adpz2oPAJKfTfwRgvwsLuP_l-WbmXDacQJndievYhxJY4KcZbpnaWOA229JFGQFTjys&_nc_zt=23&_nc_ht=instagram.fflr4-1.fna&_nc_gid=PTKw5FpQ56eFK2JwgTSeRA&_nc_ss=7b6a8&oh=00_AQJDRF587UupxEqsgTaOjHQWSr2uctqB215rudzr2ixhsA&oe=6A99BED5',
-                            'https://instagram.fflr4-2.fna.fbcdn.net/v/t51.82787-15/706021030_17972157357051521_6728538515811684798_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=109&ig_cache_key=MzkwNTAzMTM3MjE0ODg2NTc4Mg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=yQYVyG78SgMQ7kNvwGHvcnu&_nc_oc=AdrqG_VyimqsidqvLW1gXIoy0cTCDvpunzjdcEr1Q-jYGq3FlPuA9_d40gMpWQJdiac&_nc_zt=23&_nc_ht=instagram.fflr4-2.fna&_nc_gid=PTKw5FpQ56eFK2JwgTSeRA&_nc_ss=7b6a8&oh=00_AQJypT5xVc2MkMI5sF4AF7ka_pB01Hc9U-mpHXmdgO3fnQ&oe=6A99CD62'    
-                                
-                        
+                            'immagini/basic-marrone-1.jpg',
+                            'immagini/basic-marrone-2.jpg',
+                            'immagini/basic-marrone-3.jpg'
                         ]
                     },
                     { 
@@ -579,20 +881,18 @@
                         quantita: 5,
                         desc: 'Realizzata in pregiato filato morbido, questa borsa a tracolla combina eleganza senza tempo e praticità. Dotata di tracolla regolabile.', 
                         immagini: [
-                            'https://instagram.fflr4-1.fna.fbcdn.net/v/t51.82787-15/706982003_17972156649051521_6026768076618277470_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=105&ig_cache_key=MzkwNTAyNzA1MDE4NzIwODg0Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=2gF8slhIaewQ7kNvwGdQzz_&_nc_oc=AdqXvXbqr0Glba5_OaVIEcDtuSOAAiey5aaPBF7_fcGZbyBZKXHSyUoha8VK9bhbwJE&_nc_zt=23&_nc_ht=instagram.fflr4-1.fna&_nc_gid=PTKw5FpQ56eFK2JwgTSeRA&_nc_ss=7b6a8&oh=00_AQLXAzh_YPapVV_cng0WR0NfmqG0QEMFZhMM-VbYHlIOUQ&oe=6A99D527',
-                            'https://instagram.fflr4-2.fna.fbcdn.net/v/t51.82787-15/708773149_17972156868051521_3470994483821460652_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=104&ig_cache_key=MzkwNTAyNzgwNTY5ODY1MzE3Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=aqJjyBZj550Q7kNvwEfQGfa&_nc_oc=AdrbOb8H6Wxq5Ic6Jlg9WoZmAKzN_lpz49CxdcmZxA5FENSf3rVH2xIAc9U8qQPaLFQ&_nc_zt=23&_nc_ht=instagram.fflr4-2.fna&_nc_gid=PTKw5FpQ56eFK2JwgTSeRA&_nc_ss=7b6a8&oh=00_AQLMREN51t540pK5_jF361arQ4q9wxnBmUm-Lgrb-aS05g&oe=6A99B06E',
-                            'https://instagram.fflr4-2.fna.fbcdn.net/v/t51.82787-15/706317809_17972159835051521_1655427268740334937_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=104&ig_cache_key=MzkwNTA0MDMyMDY3OTc2OTI4OA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=bP1PdN0CLK8Q7kNvwHcJe5v&_nc_oc=AdqnarFu1WEYXikd7Ee5gdYvVvhklJOifswDReoXhy2JdQZrYkCv35IBeseT1I3vz40&_nc_zt=23&_nc_ht=instagram.fflr4-2.fna&_nc_gid=PTKw5FpQ56eFK2JwgTSeRA&_nc_ss=7b6a8&oh=00_AQJWnxYlPCcSzrTkX5AdqvbMAn2NH69SjrVjmcXbHjofrA&oe=6A99B1B5'                                
-                        
+                            'immagini/basic-azzurra-1.jpg',
+                            'immagini/basic-azzurra-2.jpg',
+                            'immagini/basic-azzurra-3.jpg'
                         ]
-                    },
+                    }
                 ]
             },
-            
             {
-                id: 'filati speciali',
+                id: 'filati-speciali',
                 nome: 'Filati Speciali',
                 descrizione: 'Dettagli preziosi pensati per occasioni speciali.',
-                immagine: 'https://instagram.fflr4-2.fna.fbcdn.net/v/t51.82787-15/706437017_17972155704051521_222924791869513444_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=100&ig_cache_key=MzkwNTAyMzczNDI5NjM0NTEyMQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=jF-85ix4V5IQ7kNvwFqjmLV&_nc_oc=AdqGQZ3p24MoL8g2BDYW2FIlH-c1TzaHVkCGdcTN040ahPidVKObhQwfg61u7Nku4Xk&_nc_zt=23&_nc_ht=instagram.fflr4-2.fna&_nc_gid=0rBux9olyvdboM3kqlh0AA&_nc_ss=7b6a8&oh=00_AQJ4nKTJE1Q64RifXyzXV7EmU6P0WnoXhDwLA1gUGu5d4w&oe=6A99D3F0',
+                immagine: 'immagini/copertina-filati-speciali.jpg',
                 borsette: [
                     { 
                         id: 'p1', 
@@ -601,9 +901,9 @@
                         quantita: 3,
                         desc: 'Pochette da sera, il compagno perfetto per serate ed eventi importanti.', 
                         immagini: [
-                            'https://instagram.fflr4-2.fna.fbcdn.net/v/t51.82787-15/706437017_17972155704051521_222924791869513444_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=100&ig_cache_key=MzkwNTAyMzczNDI5NjM0NTEyMQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=jF-85ix4V5IQ7kNvwFqjmLV&_nc_oc=AdqGQZ3p24MoL8g2BDYW2FIlH-c1TzaHVkCGdcTN040ahPidVKObhQwfg61u7Nku4Xk&_nc_zt=23&_nc_ht=instagram.fflr4-2.fna&_nc_gid=0rBux9olyvdboM3kqlh0AA&_nc_ss=7b6a8&oh=00_AQJ4nKTJE1Q64RifXyzXV7EmU6P0WnoXhDwLA1gUGu5d4w&oe=6A99D3F0',
-                            'https://instagram.fflr4-2.fna.fbcdn.net/v/t51.82787-15/706377227_17972155722051521_1055138018087649832_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=107&ig_cache_key=MzkwNTAyMzc0ODUwNjQ5ODMyMg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=GjYdILP87PgQ7kNvwFW6s5v&_nc_oc=Adq74oWLFyJ96kKC7KeUIYuSgj6MdryVQnvA0fplDiQiMBC4nrescNlEqcBdY83wWv8&_nc_zt=23&_nc_ht=instagram.fflr4-2.fna&_nc_gid=0rBux9olyvdboM3kqlh0AA&_nc_ss=7b6a8&oh=00_AQIlGOhnY-yNU-ImEzs-umqv1Lq_1WEG_RP1XU1ffh4JZQ&oe=6A99AEE3',
-                            'https://instagram.fflr4-1.fna.fbcdn.net/v/t51.82787-15/706488751_17972155752051521_6349565877837876419_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=105&ig_cache_key=MzkwNTAyMzc2NDc0Njk1MTkwOA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=GQYGBEZ2eFgQ7kNvwEu28tc&_nc_oc=AdrlGd5nUObVfYKv7WiTFN5aHzQTsGO07M30EXB1pKLGDCaYEB2YswqP6vtGP6H7w3E&_nc_zt=23&_nc_ht=instagram.fflr4-1.fna&_nc_gid=0rBux9olyvdboM3kqlh0AA&_nc_ss=7b6a8&oh=00_AQJTzwnsc4qgizZUmeYg43mIRD2wYqiah1Mz35avJNDTtg&oe=6A99DC9E'
+                            'immagini/speciali-bianca-1.jpg',
+                            'immagini/speciali-bianca-2.jpg',
+                            'immagini/speciali-bianca-3.jpg'
                         ]
                     },
                     { 
@@ -613,24 +913,21 @@
                         quantita: 3,
                         desc: 'Pochette da sera, il compagno perfetto per serate ed eventi importanti.', 
                         immagini: [
-                          'https://instagram.fflr4-2.fna.fbcdn.net/v/t51.82787-15/707886667_17972155743051521_1864497129842670914_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=104&ig_cache_key=MzkwNTAyMzc2MTA4MTA3MzI5MA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=xjTGqLFsEe0Q7kNvwHKTGav&_nc_oc=Adq2Sgs1XPsiOySgpQy6My_-3oMr6mjSLnZH8U6saFN0f5PN31cUA1OOhhsQulLzdOQ&_nc_zt=23&_nc_ht=instagram.fflr4-2.fna&_nc_gid=0rBux9olyvdboM3kqlh0AA&_nc_ss=7b6a8&oh=00_AQJnvx5ZpRswFMqI9MDVHBow1nBLKYg4FXrrC7lezkPW8Q&oe=6A99BA60',
-                          'https://instagram.fflr4-1.fna.fbcdn.net/v/t51.82787-15/707843528_17972155713051521_5835374729867767212_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=101&ig_cache_key=MzkwNTAyMzczOTM2MjkzMTgzNA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=vGGoyl0YBygQ7kNvwG8Tska&_nc_oc=AdpEvo4fFvUq4IkCSW6TdaS9WasZKR2eSaJzMJtUiwRr9TfvGYJCkj_NLZNAcsEIlC0&_nc_zt=23&_nc_ht=instagram.fflr4-1.fna&_nc_gid=0rBux9olyvdboM3kqlh0AA&_nc_ss=7b6a8&oh=00_AQKDREzl79NiKPFwbU_ptUnswcR2-K2fo3q_TPgR5M1fgg&oe=6A99D0D0',
-                          'https://instagram.fflr4-1.fna.fbcdn.net/v/t51.82787-15/706595073_17972155761051521_8350014648893892749_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=102&ig_cache_key=MzkwNTAyMzc2ODI1MzQxNzYyMQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=Cpxz7U44q_gQ7kNvwER42xx&_nc_oc=AdrKqRsaxsGKP6xxmaoUuN7qfwrZMW3pmMisdJozAdOfwrVHA6Vuj3y7zx1Mkd55ycM&_nc_zt=23&_nc_ht=instagram.fflr4-1.fna&_nc_gid=0rBux9olyvdboM3kqlh0AA&_nc_ss=7b6a8&oh=00_AQIKMcCsQv0naWC-vVB-T9O2eD2mtcHHHy6OsJStPk3ofA&oe=6A99D635'
-                        
-
+                            'immagini/speciali-multicolor-1.jpg',
+                            'immagini/speciali-multicolor-2.jpg',
+                            'immagini/speciali-multicolor-3.jpg'
                         ]
                     },
                     { 
                         id: 'p3', 
-                        nome: 'Filati Speciali D\'orata', 
+                        nome: 'Filati Speciali Dorata', 
                         prezzo: '€ 40,00', 
                         quantita: 3,
                         desc: 'Pochette da sera, il compagno perfetto per serate ed eventi importanti.', 
                         immagini: [
-                            'https://instagram.fflr4-2.fna.fbcdn.net/v/t51.82787-15/707378129_17972159763051521_7240210781729930796_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=109&ig_cache_key=MzkwNTA0MDI4MzEyMzg4MjEzNw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=_o5kvkIfDu4Q7kNvwF1TSL9&_nc_oc=AdoxYpiP_eNxYE6rt-CnbZxeJKwio8qinIihiuhIiYF7G_BfiBsJaTbc6-S0tcqySyw&_nc_zt=23&_nc_ht=instagram.fflr4-2.fna&_nc_gid=0rBux9olyvdboM3kqlh0AA&_nc_ss=7b6a8&oh=00_AQJiFkHfSSn1R7swbigl7Mg8zvWaseA-kL9vaCS8auG3Xg&oe=6A99E448'
+                            'immagini/speciali-dorata-1.jpg'
                         ]
                     },
-                    
                     { 
                         id: 'p4', 
                         nome: 'Filati Speciali Argentata', 
@@ -638,155 +935,146 @@
                         quantita: 3,
                         desc: 'Pochette da sera, il compagno perfetto per serate ed eventi importanti.', 
                         immagini: [
-                            'https://instagram.fflr4-2.fna.fbcdn.net/v/t51.82787-15/706483316_17972160186051521_5570988620881900819_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=100&ig_cache_key=MzkwNTA0MTIyNjAzNzAyNDQ5Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=l5icnQRMHoAQ7kNvwEdGarv&_nc_oc=AdqgeoSW045sIrDi_8TmO0DnHebA9F5zp4xlgYgMxz4ThjZN3GcZSi49-A4aE6y40b4&_nc_zt=23&_nc_ht=instagram.fflr4-2.fna&_nc_gid=0rBux9olyvdboM3kqlh0AA&_nc_ss=7b6a8&oh=00_AQLsvnpcW-LZLLFczOOc875UPfnQKJsxMd2Vubgml2wWSA&oe=6A99C371',
-                            'https://instagram.fflr4-1.fna.fbcdn.net/v/t51.82787-15/708254650_17972160162051521_6979515561319651255_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=101&ig_cache_key=MzkwNTA0MTAzNTQ1NjE5NzQwMQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=Vle_f1AFKoAQ7kNvwGqwrn-&_nc_oc=AdrRUjSJIDn1ga9IG7BaGhO-o5K_Yqzt03CHI502468g8Ajpm58zXG9cMqFY5annNFs&_nc_zt=23&_nc_ht=instagram.fflr4-1.fna&_nc_gid=0rBux9olyvdboM3kqlh0AA&_nc_ss=7b6a8&oh=00_AQIyKP3_DG9Hnt1c7CYbfh5_HDTvc6pRf0gL26lRafdj_g&oe=6A99C2AF'
+                            'immagini/speciali-argentata-1.jpg',
+                            'immagini/speciali-argentata-2.jpg'
                         ]
-                    },
+                    }
                 ]
             },
-            
             {
-                id: 'paiette', // un ID unico, tutto minuscolo e senza spazi
-                nome: 'Paiette', // Il nome che apparirà sul sito
+                id: 'paiette',
+                nome: 'Paiette',
                 descrizione: 'Eleganza quotidiana da portare a mano.',
-                immagine: 'https://instagram.fflr4-2.fna.fbcdn.net/v/t51.82787-15/707980890_17972152737051521_6776604234256103675_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=110&ig_cache_key=MzkwNTAwOTk3NDY4OTA2MTkyNA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=UVEB1zagpi4Q7kNvwE4fjzX&_nc_oc=AdqDGJwQuIhRGne0YcrEjrYFPpW_FWfhmXxi9ImBlJ0zfmrvD_RYM4RMYrHg0PsAxT8&_nc_zt=23&_nc_ht=instagram.fflr4-2.fna&_nc_gid=0rBux9olyvdboM3kqlh0AA&_nc_ss=7b6a8&oh=00_AQL-y-ogvR31ev6YiTTy6r4j73YpwrFG0mDRAl6mJ9GTXQ&oe=6A99C587', // Immagine copertina categoria
+                immagine: 'immagini/copertina-paiette.jpg',
                 borsette: [
-                    // Qui inserisci i prodotti di questa categoria
                     { 
-                        id: 'm1', // ID unico per la borsa
+                        id: 'm1', 
                         nome: 'Borsa a Mano di Paiette Nera', 
                         prezzo: '€ 38,00', 
-                        quantita: 3, // Se metti 0, scriverà "Esaurito"
+                        quantita: 3,
                         desc: 'Borsa a mano rigida con manici rinforzati, perfetta per l\'ufficio e il tempo libero.', 
                         immagini: [
-                            'https://instagram.fflr4-2.fna.fbcdn.net/v/t51.82787-15/707980890_17972152737051521_6776604234256103675_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=110&ig_cache_key=MzkwNTAwOTk3NDY4OTA2MTkyNA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=UVEB1zagpi4Q7kNvwE4fjzX&_nc_oc=AdqDGJwQuIhRGne0YcrEjrYFPpW_FWfhmXxi9ImBlJ0zfmrvD_RYM4RMYrHg0PsAxT8&_nc_zt=23&_nc_ht=instagram.fflr4-2.fna&_nc_gid=0rBux9olyvdboM3kqlh0AA&_nc_ss=7b6a8&oh=00_AQL-y-ogvR31ev6YiTTy6r4j73YpwrFG0mDRAl6mJ9GTXQ&oe=6A99C587'
+                            'immagini/paiette-nera-1.jpg'
                         ]
                     },
                     { 
-                        id: 'm2', // ID unico per la borsa
+                        id: 'm2', 
                         nome: 'Borsa a Mano di Paiette Azzurra', 
                         prezzo: '€ 38,00', 
-                        quantita: 3, // Se metti 0, scriverà "Esaurito"
+                        quantita: 3,
                         desc: 'Borsa a mano rigida con manici rinforzati, perfetta per l\'ufficio e il tempo libero.', 
                         immagini: [
-                            'https://instagram.fflr4-1.fna.fbcdn.net/v/t51.82787-15/706483501_17972155734051521_8896810371308051412_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=106&ig_cache_key=MzkwNTAyMzc1MjkwMjI2MjMzMA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=sujwjKknemcQ7kNvwFyESVN&_nc_oc=Ado_xs9mAz5_q1skH4v99c9Op9uRVnUf3b975LSlHCSGS0RGYnUYRsVpTcQnC7mu7Ww&_nc_zt=23&_nc_ht=instagram.fflr4-1.fna&_nc_gid=0rBux9olyvdboM3kqlh0AA&_nc_ss=7b6a8&oh=00_AQLENqwrBjvLXiEM87hdh0OiujkcvyS5aqNdBTX4oVbuAg&oe=6A99BC69',
-                            'https://instagram.fflr4-2.fna.fbcdn.net/v/t51.82787-15/711729547_17973115980051521_4130232711188363887_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=109&ig_cache_key=MzkwOTkyOTg2MTAwMTU4MTU0MA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=8ANX-MdqMfwQ7kNvwHm50b-&_nc_oc=AdqbfFJtAHllOdiOUmlezQpWkg0rtN8L6FaN3-TafuBcEKfBv9utt85BuvyQS_IqA3Q&_nc_zt=23&_nc_ht=instagram.fflr4-2.fna&_nc_gid=0rBux9olyvdboM3kqlh0AA&_nc_ss=7b6a8&oh=00_AQIHBhVLJyi8GtBHmcjgAMtUE9IpHXluxWMvtf-qZ6dVaA&oe=6A99BBDD'
+                            'immagini/paiette-azzurra-1.jpg',
+                            'immagini/paiette-azzurra-2.jpg'
                         ]
                     },
                     { 
-                        id: 'm3', // ID unico per la borsa
+                        id: 'm3', 
                         nome: 'Borsa a Mano di Paiette Rosa', 
                         prezzo: '€ 38,00', 
-                        quantita: 3, // Se metti 0, scriverà "Esaurito"
+                        quantita: 3,
                         desc: 'Borsa a mano rigida con manici rinforzati, perfetta per l\'ufficio e il tempo libero.', 
                         immagini: [
-                            'https://instagram.fflr4-2.fna.fbcdn.net/v/t51.82787-15/708068769_17972554488051521_6304091322080760507_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=104&ig_cache_key=MzkwNzEyNTIwNDk1MzAyMzkyOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=JyUPeI3GztQQ7kNvwHuTpIS&_nc_oc=AdrlkOvhd7agSF6B2GXFkQSohElCfkpJVI86mT0BTkChfdyR64pjLz0xVeUodTwUY9A&_nc_zt=23&_nc_ht=instagram.fflr4-2.fna&_nc_gid=0rBux9olyvdboM3kqlh0AA&_nc_ss=7b6a8&oh=00_AQKPZg_tXRPV3eRNn3-OpEIloQhWGa3FJqibCPoARmCMPg&oe=6A99CA29'
+                            'immagini/paiette-rosa-1.jpg'
                         ]
                     },
                     { 
-                        id: 'm4', // ID unico per la borsa
+                        id: 'm4', 
                         nome: 'Borsa a Mano di Paiette Marrone', 
                         prezzo: '€ 38,00', 
-                        quantita: 3, // Se metti 0, scriverà "Esaurito"
+                        quantita: 3,
                         desc: 'Borsa a mano rigida con manici rinforzati, perfetta per l\'ufficio e il tempo libero.', 
                         immagini: [
-                            'https://instagram.fflr4-2.fna.fbcdn.net/v/t51.82787-15/709266342_17972636823051521_4537842888914099450_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=104&ig_cache_key=MzkwNzU5NTIxMzI5MDQzNjk5OA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=PfUnNry0amYQ7kNvwHRRJqW&_nc_oc=Adqtv5HznsYxQ1Yvn5HRNByVY0bMzcvBtIpb45sVGsPjB5mAhdMjLzA7fFfPO7Cf0SI&_nc_zt=23&_nc_ht=instagram.fflr4-2.fna&_nc_gid=0rBux9olyvdboM3kqlh0AA&_nc_ss=7b6a8&oh=00_AQINp6eaXkBmFc9flgvQH9XxbQBPkW7QoVomzr_8UUjjyg&oe=6A99E701',
-                            'https://instagram.fflr4-1.fna.fbcdn.net/v/t51.82787-15/713283671_17972990052051521_2511832793881540668_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=106&ig_cache_key=MzkwOTMxNjUwNDU4MjMyNTg4MA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=w9pzEbGZ4pEQ7kNvwErb0M4&_nc_oc=AdrbkYuQd-VQLYDhfrPyJ8un8wmgVAte1OfK6KLZwRSi92R_e28kghjM_DePiIncDBo&_nc_zt=23&_nc_ht=instagram.fflr4-1.fna&_nc_gid=0rBux9olyvdboM3kqlh0AA&_nc_ss=7b6a8&oh=00_AQKciel0JqpQplBCG3dOcdQW8imjNaitxMsvPuBsVx6uiA&oe=6A99CF21'
+                            'immagini/paiette-marrone-1.jpg',
+                            'immagini/paiette-marrone-2.jpg'
                         ]
                     },
                     { 
-                        id: 'm5', // ID unico per la borsa
-                        nome: 'Borsa a Mano di Paiette Marrone', 
+                        id: 'm5', 
+                        nome: 'Borsa a Mano di Paiette Bronzo', 
                         prezzo: '€ 38,00', 
-                        quantita: 3, // Se metti 0, scriverà "Esaurito"
+                        quantita: 3,
                         desc: 'Borsa a mano rigida con manici rinforzati, perfetta per l\'ufficio e il tempo libero.', 
                         immagini: [
-                            'https://instagram.fflr4-2.fna.fbcdn.net/v/t51.82787-15/726782634_17975567325051521_739140374823309025_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=111&ig_cache_key=MzkyMjc1Njk0MzM0MzUzMjAzMA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=dm8OMPpyzJYQ7kNvwGFjttT&_nc_oc=AdrXfbBuHctnUP3StKMiifRQuranwOTV9FLLh02CfGp3xTjYKp6IcuVjE6y3RVz1QLg&_nc_zt=23&_nc_ht=instagram.fflr4-2.fna&_nc_gid=0rBux9olyvdboM3kqlh0AA&_nc_ss=7b6a8&oh=00_AQLx60XY_xOW5MgjtfOg6SxHC5wvrtjOCO9Tyr83Tktmsg&oe=6A99C3B6'
+                            'immagini/paiette-bronzo-1.jpg'
                         ]
                     }
-                    
                 ]
             },
-
             {
-                id:'organza',
-                nome:' Orgnza',
-                descrizione:'Fettuccia in organza microfibra, effetto glamour glitterato dalla straordianria leggerezza.',
-                immagine:'https://instagram.fflr4-1.fna.fbcdn.net/v/t51.82787-15/706583261_17972154846051521_7500582908601232031_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=108&ig_cache_key=MzkwNTAyMDE0OTQ3NDk5MzY5OA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=eRcs-89iFFkQ7kNvwGGIQ0K&_nc_oc=AdofR6j-xqRJmaoDdf3JR9VzYbhfdNH2iyyT2zKmZyEw3vHIlHcYp_qn7risS8UZerI&_nc_zt=23&_nc_ht=instagram.fflr4-1.fna&_nc_gid=PTKw5FpQ56eFK2JwgTSeRA&_nc_ss=7b6a8&oh=00_AQIHxI2nWn4S7S2TNf3g-H-KAMaQ4GWAyJlEHXznOgWBmQ&oe=6A99D071',
-                borsette:[
-
+                id: 'organza',
+                nome: 'Organza',
+                descrizione: 'Fettuccia in organza microfibra, effetto glamour glitterato dalla straordinaria leggerezza.',
+                immagine: 'immagini/copertina-organza.jpg',
+                borsette: [
                     {
                         id: 'c1',
-                        nome:'Borsetta in organza Verde',
-                        prezzo: '€35,00',
+                        nome: 'Borsetta in Organza Verde',
+                        prezzo: '€ 35,00',
                         quantita: 1,
-                        desc: 'Fettuccia in organzza microfibra, effetto glamouur glitterato dalla straordinaria leggerezza.',
+                        desc: 'Fettuccia in organza microfibra, effetto glamour glitterato dalla straordinaria leggerezza.',
                         immagini: [ 
-                                'https://instagram.fflr4-1.fna.fbcdn.net/v/t51.82787-15/706583261_17972154846051521_7500582908601232031_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=108&ig_cache_key=MzkwNTAyMDE0OTQ3NDk5MzY5OA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=eRcs-89iFFkQ7kNvwGGIQ0K&_nc_oc=AdofR6j-xqRJmaoDdf3JR9VzYbhfdNH2iyyT2zKmZyEw3vHIlHcYp_qn7risS8UZerI&_nc_zt=23&_nc_ht=instagram.fflr4-1.fna&_nc_gid=PTKw5FpQ56eFK2JwgTSeRA&_nc_ss=7b6a8&oh=00_AQIHxI2nWn4S7S2TNf3g-H-KAMaQ4GWAyJlEHXznOgWBmQ&oe=6A99D071',
-                                'https://instagram.ftrn5-1.fna.fbcdn.net/v/t51.82787-15/705749231_17972154873051521_2546339933222364371_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=108&ig_cache_key=MzkwNTAyMDE2ODQ4MzU3MzgyMw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=iRNtt9H7ORMQ7kNvwEy4-yB&_nc_oc=AdpRSO1aKg1ugL1-18Yxu6kS9IkFygpw0hkK0Lxx3cqdTFhkI_QjuazW5LExlOhnz9Y&_nc_zt=23&_nc_ht=instagram.ftrn5-1.fna&_nc_gid=hZPjoAaua8UMvLEugUVHBg&_nc_ss=7b6a8&oh=00_AQJts-ijavlcdt8DJfnpUj15jcxVBemf4Sr_ZSR9nfbFJg&oe=6A99D1CD'
-
-                            ]
+                            'immagini/organza-verde-1.jpg',
+                            'immagini/organza-verde-2.jpg'
+                        ]
                     },
-
                     {
                         id: 'c2',
-                        nome:'Borsetta in organza Sabbia',
-                        prezzo: '€35,00',
+                        nome: 'Borsetta in Organza Sabbia',
+                        prezzo: '€ 35,00',
                         quantita: 1,
-                        desc: 'Fettuccia in organzza microfibra, effetto glamouur glitterato dalla straordinaria leggerezza.',
+                        desc: 'Fettuccia in organza microfibra, effetto glamour glitterato dalla straordinaria leggerezza.',
                         immagini: [ 
-                                'https://instagram.ftrn5-1.fna.fbcdn.net/v/t51.82787-15/706549656_17972154855051521_9109519494813055010_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=109&ig_cache_key=MzkwNTAyMDE1NjI5NDg2MjQ1NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=_QCLT6J11yIQ7kNvwEtIikh&_nc_oc=AdpCPUWDDQ6H1-HhWW6dJ47UPbCuChJLTkKEICdlzIM9aX1gifiVQLcGhP-uNnEJELQ&_nc_zt=23&_nc_ht=instagram.ftrn5-1.fna&_nc_gid=hZPjoAaua8UMvLEugUVHBg&_nc_ss=7b6a8&oh=00_AQKOq7KsBEYBb4dzgAgDiU6VrEQMOf4rT_lZz89S0lbuVQ&oe=6A99E652',
-                                'https://instagram.fflr4-2.fna.fbcdn.net/v/t51.82787-15/707309638_17972155107051521_6448274028230374188_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=111&ig_cache_key=MzkwNTAyMDg3MTI4MDk5MzYxMA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=gBrekRn84ucQ7kNvwGAaY6o&_nc_oc=AdpUfaY8UFTDEB5FKDcsdMsfX1CohSx90NmxBmWT_BPeKuAPJcMlJAdyjzxAGuagHvw&_nc_zt=23&_nc_ht=instagram.fflr4-2.fna&_nc_gid=PTKw5FpQ56eFK2JwgTSeRA&_nc_ss=7b6a8&oh=00_AQKGXuG0qTbNh6gjlKv92CbXqN7MxEeV_16WrgxydqWJbw&oe=6A99C4F9',
-                                'https://instagram.fflr4-1.fna.fbcdn.net/v/t51.82787-15/706780612_17972157369051521_7018638590458461986_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=108&ig_cache_key=MzkwNTAzMTM4MzQ0ODQ3NTMzNQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=C8SRl8Um3goQ7kNvwFrTtPN&_nc_oc=AdpTk8lOFRkmcyAx6WcphrCQXjc5cOcGN5UQYaAXrUF1BDU13Qr5WIzgETXXGLD4RbQ&_nc_zt=23&_nc_ht=instagram.fflr4-1.fna&_nc_gid=PTKw5FpQ56eFK2JwgTSeRA&_nc_ss=7b6a8&oh=00_AQIguXd6tc_lVN4wdW6h3TsLsYoq4Lh8HWT-ztEf5EQCSg&oe=6A99D4AD'        
-
-                            ]
+                            'immagini/organza-sabbia-1.jpg',
+                            'immagini/organza-sabbia-2.jpg',
+                            'immagini/organza-sabbia-3.jpg'
+                        ]
                     },
-
                     {
                         id: 'c3',
-                        nome:'Borsetta in organza Rosa',
-                        prezzo: '€35,00',
+                        nome: 'Borsetta in Organza Rosa',
+                        prezzo: '€ 35,00',
                         quantita: 1,
-                        desc: 'Fettuccia in organzza microfibra, effetto glamouur glitterato dalla straordinaria leggerezza.',
+                        desc: 'Fettuccia in organza microfibra, effetto glamour glitterato dalla straordinaria leggerezza.',
                         immagini: [ 
-                                'https://instagram.ftrn5-2.fna.fbcdn.net/v/t51.82787-15/706317807_17972154864051521_2824180696918527013_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=106&ig_cache_key=MzkwNTAyMDE2MzI0ODkzMjQ4OA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=FL9jJs_13T0Q7kNvwE-TWMI&_nc_oc=AdpIjjFpAyNmBBK7O1qp4P0qmJApVDu0RWNYVENfbyRGv9RY7eC3Ced0SNE90XhHoIc&_nc_zt=23&_nc_ht=instagram.ftrn5-2.fna&_nc_gid=hZPjoAaua8UMvLEugUVHBg&_nc_ss=7b6a8&oh=00_AQI1KxmQAhI3jE5Ws4ILTnnip26z-0RygEFLmsCSLT1pJQ&oe=6A99E191',
-                                'https://instagram.fflr4-2.fna.fbcdn.net/v/t51.82787-15/707478000_17972157414051521_5084381733651648079_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=111&ig_cache_key=MzkwNTAzMTQwMDUyNzczNjE0NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=RZddT3tFQBAQ7kNvwFe9SfG&_nc_oc=Adqey4gkqXEcE4OFfhvGDl8FxNumLR0ybli6k5aQAEgDQR_AeKdPwNwjM8KghxneN18&_nc_zt=23&_nc_ht=instagram.fflr4-2.fna&_nc_gid=PTKw5FpQ56eFK2JwgTSeRA&_nc_ss=7b6a8&oh=00_AQIFAW8RJxExXWufW_8rjxMnbo8s5vE-CeNlKTuR3JcTJg&oe=6A99B358'
-
-                            ]
+                            'immagini/organza-rosa-1.jpg',
+                            'immagini/organza-rosa-2.jpg'
+                        ]
                     },
-
                     {
                         id: 'c4',
-                        nome:'Borsetta in organza Blu',
-                        prezzo: '€35,00',
+                        nome: 'Borsetta in Organza Blu',
+                        prezzo: '€ 35,00',
                         quantita: 1,
-                        desc: 'Fettuccia in organzza microfibra, effetto glamouur glitterato dalla straordinaria leggerezza.',
+                        desc: 'Fettuccia in organza microfibra, effetto glamour glitterato dalla straordinaria leggerezza.',
                         immagini: [ 
-                                'https://instagram.ftrn5-2.fna.fbcdn.net/v/t51.82787-15/706704775_17972154891051521_1609223865681131665_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=101&ig_cache_key=MzkwNTAyMDE3NzE2NTY5NTUxOA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=N8U-JCrajk4Q7kNvwHX7f8v&_nc_oc=AdrtUh_rAen0QqeMaryvNiK4SDcuSjU8vM7oCti04b7jbnuVvRXB4_3cHaEn8zULFmo&_nc_zt=23&_nc_ht=instagram.ftrn5-2.fna&_nc_gid=hZPjoAaua8UMvLEugUVHBg&_nc_ss=7b6a8&oh=00_AQIenDuh9VaJlJ2hZgc1k6fP74mQoxX3R_TwUf0vzHoluA&oe=6A99D038',
-                                'https://instagram.fflr4-1.fna.fbcdn.net/v/t51.82787-15/707378202_17972154819051521_4172018176660958782_n.jpg?stp=dst-jpg_e35_p640x640_sh2.08_tt6&_nc_cat=103&ig_cache_key=MzkwNTAyMDEyNDkxMjk5MjM2Mg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IlNUT1JZLnhwaWRzLjExMjUuc2RyLnJlZ3VsYXJfcGhvdG8uQzMifQ%3D%3D&_nc_ohc=ezQiZFJGKxUQ7kNvwHeGFy1&_nc_oc=AdrW-R-jJN6HblDOgP2gFVEFT4UW9slOdddu4-TAkH3HFaK2ZPtKn_wRo_evnQhP3SM&_nc_zt=23&_nc_ht=instagram.fflr4-1.fna&_nc_gid=PTKw5FpQ56eFK2JwgTSeRA&_nc_ss=7b6a8&oh=00_AQLgpTjn5nQieZDGqEtm4nPtwgkqNsKc2Qz2WZYztbLlkQ&oe=6A99BE6A',
-                                        
-
-                            ]
+                            'immagini/organza-blu-1.jpg',
+                            'immagini/organza-blu-2.jpg'
+                        ]
                     }
                 ]
-            },
-            
-
-                        
-
-            
-                
+            }
         ];
 
         const appDiv = document.getElementById('app');
 
-        // --- NAVIGAZIONE & ROUTING ---
+        function initNav() {
+            const navList = document.getElementById('globalNavLinks');
+            catalogo.forEach((cat, idx) => {
+                const li = document.createElement('li');
+                li.innerHTML = `<a onclick="navigaA('categoria-${idx}')">${cat.nome}</a>`;
+                navList.appendChild(li);
+            });
+            const igLi = document.createElement('li');
+            igLi.innerHTML = `<a href="https://instagram.com/${instagramUsername}" target="_blank">Instagram</a>`;
+            navList.appendChild(igLi);
+        }
+
         function navigaA(hash) {
             window.location.hash = hash;
         }
 
         function gestisciNavigazione() {
-            closeMenu();
             const hash = window.location.hash;
 
             if (hash.startsWith('#categoria-')) {
@@ -805,42 +1093,208 @@
                 }
             }
 
-            renderCategorie();
+            renderStoreHome();
         }
 
         window.addEventListener('hashchange', gestisciNavigazione);
 
-        // --- HELPER COMPONENTI ---
-        function generaBadgeDisponibilita(quantita) {
-            if (quantita > 3) {
-                return `<span class="badge badge-success"><span class="badge-dot"></span>Disponibile</span>`;
-            } else if (quantita > 0) {
-                return `<span class="badge badge-warning"><span class="badge-dot"></span>Ultimi ${quantita} pezzi</span>`;
-            } else {
-                return `<span class="badge badge-danger"><span class="badge-dot"></span>Esaurito</span>`;
+        function scrollShelf(id, direction) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollBy({ left: direction * 380, behavior: 'smooth' });
             }
         }
 
-        function toggleMenu(event) {
-            if (event) event.stopPropagation();
-            document.getElementById('dropdownMenu').classList.toggle('show');
+        function toggleSearch() {
+            const overlay = document.getElementById('searchOverlay');
+            overlay.classList.toggle('open');
+            if (overlay.classList.contains('open')) {
+                document.getElementById('searchInput').focus();
+            } else {
+                document.getElementById('searchInput').value = '';
+                gestisciNavigazione();
+            }
         }
 
-        function closeMenu() {
-            document.getElementById('dropdownMenu').classList.remove('show');
-        }
+        function eseguiRicerca(query) {
+            const q = query.trim().toLowerCase();
+            if (!q) {
+                gestisciNavigazione();
+                return;
+            }
 
-        window.onclick = function(event) {
-            if (!event.target.matches('.btn-menu')) closeMenu();
-        }
-
-        function popolaMenuCategorie() {
-            const container = document.getElementById('menuCategoriesList');
-            let html = '';
-            catalogo.forEach((categoria, index) => {
-                html += `<a href="#" onclick="navigaA('categoria-${index}'); closeMenu(); return false;"><span>📁 ${categoria.nome}</span></a>`;
+            let risultati = [];
+            catalogo.forEach((cat, cIdx) => {
+                cat.borsette.forEach((borsa, bIdx) => {
+                    if (borsa.nome.toLowerCase().includes(q) || cat.nome.toLowerCase().includes(q) || borsa.desc.toLowerCase().includes(q)) {
+                        risultati.push({ borsa, cIdx, bIdx, catNome: cat.nome });
+                    }
+                });
             });
-            container.innerHTML = html;
+
+            let html = `
+                <div class="store-hero" style="padding-bottom: 24px;">
+                    <h1 class="store-hero-title">Risultati per “${query}” <span>(${risultati.length})</span></h1>
+                </div>
+                <div class="products-grid">
+            `;
+
+            risultati.forEach(({ borsa, cIdx, bIdx, catNome }) => {
+                html += `
+                    <div class="product-tile" onclick="toggleSearch(); navigaA('dettaglio-${cIdx}-${bIdx}')">
+                        <div>
+                            <div class="product-tile-img">
+                                <img src="${borsa.immagini[0]}" alt="${borsa.nome}" onerror="this.src='${fallbackImg}'">
+                            </div>
+                            <div class="card-eyebrow">${catNome}</div>
+                            <h3 style="font-size: 20px; font-weight: 600; margin-top: 4px;">${borsa.nome}</h3>
+                        </div>
+                        <div class="product-tile-footer">
+                            <span style="font-size: 16px; font-weight: 500;">${borsa.prezzo}</span>
+                            <button class="btn-apple-sm">Acquista</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+            appDiv.innerHTML = html;
+        }
+
+        function generaEyebrowStato(quantita) {
+            if (quantita > 3) return `<div class="card-eyebrow in-stock">DISPONIBILE</div>`;
+            if (quantita > 0) return `<div class="card-eyebrow">ULTIMI ${quantita} PEZZI</div>`;
+            return `<div class="card-eyebrow out-stock">ESAURITO</div>`;
+        }
+
+        function renderStoreHome() {
+            let chapterNavHTML = `<nav class="chapternav" aria-label="Collezioni">`;
+            catalogo.forEach((cat, index) => {
+                chapterNavHTML += `
+                    <a class="chapternav-item" onclick="navigaA('categoria-${index}')">
+                        <div class="chapternav-thumb">
+                            <img src="${cat.immagine}" alt="${cat.nome}" onerror="this.src='${fallbackImg}'">
+                        </div>
+                        <span class="chapternav-label">${cat.nome}</span>
+                    </a>
+                `;
+            });
+            chapterNavHTML += `</nav>`;
+
+            let novitaCardsHTML = '';
+            catalogo.forEach((cat, cIdx) => {
+                const featured = cat.borsette[0];
+                novitaCardsHTML += `
+                    <div class="apple-card" onclick="navigaA('dettaglio-${cIdx}-0')">
+                        <img class="apple-card-bg" src="${featured.immagini[0]}" alt="${featured.nome}" onerror="this.src='${fallbackImg}'">
+                        <div class="apple-card-overlay">
+                            <div class="card-eyebrow">NOVITÀ • ${cat.nome}</div>
+                            <div class="card-headline">${featured.nome}</div>
+                            <div class="card-subdesc">${featured.prezzo}</div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            let collezioniCardsHTML = '';
+            catalogo.forEach((cat, cIdx) => {
+                collezioniCardsHTML += `
+                    <div class="apple-card" onclick="navigaA('categoria-${cIdx}')">
+                        <img class="apple-card-bg" src="${cat.immagine}" alt="${cat.nome}" onerror="this.src='${fallbackImg}'">
+                        <div class="apple-card-overlay">
+                            <div class="card-eyebrow in-stock">COLLEZIONE</div>
+                            <div class="card-headline">${cat.nome}</div>
+                            <div class="card-subdesc">${cat.descrizione}</div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            appDiv.innerHTML = `
+                <section class="store-hero">
+                    <h1 class="store-hero-title">
+                        Atelier. <span>Il modo migliore per scegliere la tua prossima borsa.</span>
+                    </h1>
+                    <div class="store-hero-support">
+                        <div class="support-item">
+                            <div class="support-avatar">FM</div>
+                            <div class="support-text">
+                                <strong>Ti serve aiuto per scegliere?</strong>
+                                <a href="https://ig.me/m/${instagramUsername}" target="_blank">Parla con noi su Instagram Direct &nearr;</a>
+                            </div>
+                        </div>
+                        <div class="support-item">
+                            <div class="support-avatar" style="background: #e8e8ed; color: #1d1d1f;">@</div>
+                            <div class="support-text">
+                                <strong>Scopri la vetrina social</strong>
+                                <a href="https://instagram.com/${instagramUsername}" target="_blank">Visita il profilo @_filomare_ &nearr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                ${chapterNavHTML}
+
+                <section class="shelf-section">
+                    <h2 class="shelf-header">Le novità. <span>Creazioni di tutti i colori.</span></h2>
+                    <div class="scroller-wrapper">
+                        <button class="paddle-btn paddle-prev" onclick="scrollShelf('shelfNovita', -1)" aria-label="Precedente">&#8249;</button>
+                        <div class="cards-scroller" id="shelfNovita">
+                            ${novitaCardsHTML}
+                        </div>
+                        <button class="paddle-btn paddle-next" onclick="scrollShelf('shelfNovita', 1)" aria-label="Avanti">&#8250;</button>
+                    </div>
+                </section>
+
+                <section class="shelf-section">
+                    <h2 class="shelf-header">Le collezioni. <span>Trova lo stile perfetto per te.</span></h2>
+                    <div class="scroller-wrapper">
+                        <button class="paddle-btn paddle-prev" onclick="scrollShelf('shelfCollezioni', -1)" aria-label="Precedente">&#8249;</button>
+                        <div class="cards-scroller" id="shelfCollezioni">
+                            ${collezioniCardsHTML}
+                        </div>
+                        <button class="paddle-btn paddle-next" onclick="scrollShelf('shelfCollezioni', 1)" aria-label="Avanti">&#8250;</button>
+                    </div>
+                </section>
+            `;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderListaBorsette(indiceCategoria) {
+            const categoria = catalogo[indiceCategoria];
+            let cardsHTML = '';
+
+            categoria.borsette.forEach((borsetta, indexBorsa) => {
+                cardsHTML += `
+                    <div class="product-tile" onclick="navigaA('dettaglio-${indiceCategoria}-${indexBorsa}')">
+                        <div>
+                            <div class="product-tile-img">
+                                <img src="${borsetta.immagini[0]}" alt="${borsetta.nome}" onerror="this.src='${fallbackImg}'">
+                            </div>
+                            ${generaEyebrowStato(borsetta.quantita)}
+                            <h3 style="font-size: 22px; font-weight: 600; margin-top: 4px;">${borsetta.nome}</h3>
+                            <p style="font-size: 14px; color: var(--text-secondary); margin-top: 6px;">${borsetta.desc}</p>
+                        </div>
+                        <div class="product-tile-footer">
+                            <span style="font-size: 17px; font-weight: 500;">${borsetta.prezzo}</span>
+                            <button class="btn-apple-sm">Acquista</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            appDiv.innerHTML = `
+                <button class="back-link" onclick="navigaA('')">&lsaquo; Torna allo Store</button>
+                <section class="store-hero" style="padding-top: 10px;">
+                    <h1 class="store-hero-title">
+                        ${categoria.nome}. <span>${categoria.descrizione}</span>
+                    </h1>
+                </section>
+                <div class="products-grid">
+                    ${cardsHTML}
+                </div>
+            `;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function cambiaImmagine(url, elemento) {
@@ -849,157 +1303,90 @@
             setTimeout(() => {
                 mainImg.src = url;
                 mainImg.style.opacity = '1';
-            }, 200);
+            }, 180);
 
-            const thumbs = document.querySelectorAll('.thumb');
-            thumbs.forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.stage-thumb').forEach(t => t.classList.remove('active'));
             elemento.classList.add('active');
         }
 
         function copiaNomeProdotto(nome) {
             navigator.clipboard.writeText(`Ciao! Vorrei ordinare: ${nome}`);
-            alert('✓ Nome del prodotto copiato! Ora puoi incollarlo nella chat Direct su Instagram.');
-        }
-
-        // --- RENDER VISTE ---
-
-        function renderCategorie() {
-            let html = `
-                <div class="section-header">
-                    <h1 class="section-title">Le Collezioni</h1>
-                    <p class="section-subtitle">Scopri la selezione curata di borse ed accessori stilizzati.</p>
-                </div>
-                <div class="grid">
-            `;
-            
-            catalogo.forEach((categoria, index) => {
-                html += `
-                    <div class="card" onclick="navigaA('categoria-${index}')">
-                        <div class="card-img-wrapper">
-                            <img src="${categoria.immagine}" alt="${categoria.nome}">
-                        </div>
-                        <div class="card-body">
-                            <div>
-                                <h3 class="card-title">${categoria.nome}</h3>
-                                <p style="font-size: 0.85rem; color: var(--text-muted);">${categoria.descrizione}</p>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            });
-            
-            html += `</div>`;
-            appDiv.innerHTML = html;
-            window.scrollTo({top: 0, behavior: 'smooth'});
-        }
-
-        function renderListaBorsette(indiceCategoria) {
-            const categoria = catalogo[indiceCategoria];
-            let html = `
-                <button class="btn-back" onclick="navigaA('')">← Torna alle Collezioni</button>
-                <div class="section-header">
-                    <h1 class="section-title">${categoria.nome}</h1>
-                    <p class="section-subtitle">${categoria.descrizione}</p>
-                </div>
-                <div class="grid">
-            `;
-            
-            categoria.borsette.forEach((borsetta, indexBorsa) => {
-                const fotoCopertina = borsetta.immagini[0];
-                const badgeHTML = generaBadgeDisponibilita(borsetta.quantita);
-
-                html += `
-                    <div class="card" onclick="navigaA('dettaglio-${indiceCategoria}-${indexBorsa}')">
-                        <div class="card-img-wrapper">
-                            <img src="${fotoCopertina}" alt="${borsetta.nome}">
-                        </div>
-                        <div class="card-body">
-                            <div>
-                                <h3 class="card-title">${borsetta.nome}</h3>
-                                <div class="card-price">${borsetta.prezzo}</div>
-                            </div>
-                            <div>
-                                ${badgeHTML}
-                            </div>
-                        </div>
-                    </div>
-                `;
-            });
-            
-            html += `</div>`;
-            appDiv.innerHTML = html;
-            window.scrollTo({top: 0, behavior: 'smooth'});
+            const btn = document.getElementById('copyBtn');
+            btn.textContent = '✓ Messaggio copiato per Instagram Direct';
+            setTimeout(() => {
+                btn.textContent = 'Copia messaggio d’ordine per la chat';
+            }, 3000);
         }
 
         function renderDettaglio(indiceCategoria, indexBorsa) {
-            const borsa = catalogo[indiceCategoria].borsette[indexBorsa];
-            const badgeHTML = generaBadgeDisponibilita(borsa.quantita);
-            
-            let thumbnailsHTML = '';
+            const categoria = catalogo[indiceCategoria];
+            const borsa = categoria.borsette[indexBorsa];
+
+            let thumbsHTML = '';
             borsa.immagini.forEach((imgUrl, i) => {
-                const activeClass = i === 0 ? 'active' : '';
-                thumbnailsHTML += `
-                    <img class="thumb ${activeClass}" 
-                         src="${imgUrl}" 
-                         alt="${borsa.nome}" 
+                thumbsHTML += `
+                    <img class="stage-thumb ${i === 0 ? 'active' : ''}"
+                         src="${imgUrl}"
+                         alt="${borsa.nome}"
+                         onerror="this.src='${fallbackImg}'"
                          onclick="cambiaImmagine('${imgUrl}', this)">
                 `;
             });
 
             const isEsaurito = borsa.quantita === 0;
             const igDirectUrl = `https://ig.me/m/${instagramUsername}`;
-            const igProfileUrl = `https://instagram.com/${instagramUsername}`;
 
-            let azioniHTML = '';
-            if (isEsaurito) {
-                azioniHTML = `<a class="btn-buy disabled">Prodotto Attualmente Esaurito</a>`;
-            } else {
-                azioniHTML = `
-                    <div class="actions-group">
-                        <a href="${igDirectUrl}" target="_blank" class="btn-buy">
-                            <svg class="icon" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                            Ordina su Instagram Direct
-                        </a>
-                        <button class="btn-secondary" onclick="copiaNomeProdotto('${borsa.nome}')">
-                            📋 Copia nome prodotto per la chat
-                        </button>
-                        <a href="${igProfileUrl}" target="_blank" class="btn-secondary">
-                            ↗ Vai al profilo @_filomare_
-                        </a>
-                    </div>
+            const ctaHTML = isEsaurito
+                ? `<button class="btn-apple-primary disabled">Attualmente non disponibile</button>`
+                : `
+                    <a href="${igDirectUrl}" target="_blank" class="btn-apple-primary">
+                        Ordina su Instagram Direct
+                    </a>
+                    <button id="copyBtn" class="btn-apple-secondary" onclick="copiaNomeProdotto('${borsa.nome}')">
+                        Copia messaggio d’ordine per la chat
+                    </button>
                 `;
-            }
 
             appDiv.innerHTML = `
-                <button class="btn-back" onclick="navigaA('categoria-${indiceCategoria}')">← Torna a ${catalogo[indiceCategoria].nome}</button>
-                <div class="detail-view">
-                    <div class="gallery-container">
-                        <div class="main-img-wrapper">
-                            <img id="mainImg" src="${borsa.immagini[0]}" alt="${borsa.nome}">
+                <button class="back-link" onclick="navigaA('categoria-${indiceCategoria}')">&lsaquo; Tutti i modelli ${categoria.nome}</button>
+                <div class="buyflow-container">
+                    <div class="gallery-stage">
+                        <div class="stage-main">
+                            <img id="mainImg" src="${borsa.immagini[0]}" alt="${borsa.nome}" onerror="this.src='${fallbackImg}'">
                         </div>
-                        <div class="thumbnails">
-                            ${thumbnailsHTML}
+                        <div class="stage-thumbs">
+                            ${thumbsHTML}
                         </div>
                     </div>
 
-                    <div class="detail-content">
-                        <div>
-                            ${badgeHTML}
-                            <h1 class="detail-title" style="margin-top: 12px;">${borsa.nome}</h1>
-                            <div class="detail-price">${borsa.prezzo}</div>
+                    <div class="buyflow-info">
+                        ${generaEyebrowStato(borsa.quantita)}
+                        <h1>Acquista ${borsa.nome}</h1>
+                        <div class="buyflow-price">${borsa.prezzo}</div>
+
+                        <div class="buyflow-divider"></div>
+
+                        <p class="buyflow-desc">${borsa.desc}</p>
+
+                        <div class="delivery-box">
+                            <div class="delivery-row">
+                                <span>✦</span>
+                                <span><strong>Realizzazione artigianale:</strong> Lavorata a mano con filati selezionati.</span>
+                            </div>
+                            <div class="delivery-row">
+                                <span>✦</span>
+                                <span><strong>Ordine diretto:</strong> Conferma disponibilità e spedizione in chat con @_filomare_.</span>
+                            </div>
                         </div>
-                        
-                        <p class="detail-desc">${borsa.desc}</p>
-                        
-                        ${azioniHTML}
+
+                        ${ctaHTML}
                     </div>
                 </div>
             `;
-            window.scrollTo({top: 0, behavior: 'smooth'});
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // Avvio app
-        popolaMenuCategorie();
+        initNav();
         gestisciNavigazione();
     </script>
 </body>
